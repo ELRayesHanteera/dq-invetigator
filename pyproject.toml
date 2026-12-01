@@ -29,6 +29,9 @@ dev = [
     "mypy>=1.14",
 ]
 
+[project.scripts]
+dq-investigator = "dq_investigator.cli:app"
+
 [tool.hatch.build.targets.wheel]
 packages = ["src/dq_investigator"]
 
