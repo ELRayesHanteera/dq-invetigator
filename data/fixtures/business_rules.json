@@ -1,0 +1,110 @@
+[
+  {
+    "evidence_id": "EV-RUL-001",
+    "rule_id": "RUL-001",
+    "table_name": "STG_CONTACT_CUSTOMER_NOTES",
+    "owner": "CRM Data Engineering (Contact)",
+    "domain": "Contact",
+    "sla_time_eet": "06:00 EET",
+    "criticality": "high",
+    "rule_type": "schema_policy",
+    "tolerance_description": "Doris VARCHAR lengths are measured in UTF-8 bytes (Arabic characters take 2 bytes each). Columns receiving SQL Server NVARCHAR(MAX) free-text must use Doris STRING or VARCHAR(2048)+ with max_filter_ratio=0.0.",
+    "escalation_channel": "#data-reliability-contact"
+  },
+  {
+    "evidence_id": "EV-RUL-002",
+    "rule_id": "RUL-002",
+    "table_name": "GW_PROD_TRANSACTIONS",
+    "owner": "Mylo & MiniCash Payments Data Team",
+    "domain": "Mylo/MiniCash",
+    "sla_time_eet": "07:00 EET",
+    "criticality": "critical",
+    "rule_type": "volume_tolerance",
+    "tolerance_description": "Weekday daily row count must stay within +/- 3.5 * MAD of 90-day weekday median (Tuesdays ~124,000, MAD ~4,200). Both POS (~88% volume) and Web (~12% volume) channels must report fresh watermarks.",
+    "escalation_channel": "#mylo-payments-ops"
+  },
+  {
+    "evidence_id": "EV-RUL-003",
+    "rule_id": "RUL-003",
+    "table_name": "STG_CORE_CUSTOMERS",
+    "owner": "Enterprise Core Data Platform",
+    "domain": "Enterprise Core",
+    "sla_time_eet": "05:30 EET",
+    "criticality": "critical",
+    "rule_type": "sla_freshness",
+    "tolerance_description": "Tier-0 customer master extract feeding 11 downstream ODS/DDS/Report assets across Contact and Mylo/MiniCash. Extraction must finish within 600s and must not overlap SQL Server clustered index maintenance.",
+    "escalation_channel": "#core-platform-sev1"
+  },
+  {
+    "evidence_id": "EV-RUL-004",
+    "rule_id": "RUL-004",
+    "table_name": "DORIS_ODS_PAYMENTS",
+    "owner": "Payments & Treasury Data Engineering",
+    "domain": "Mylo/MiniCash",
+    "sla_time_eet": "06:30 EET",
+    "criticality": "critical",
+    "rule_type": "uniqueness",
+    "tolerance_description": "Zero duplicate payment_id records allowed per daily partition. Airflow load tasks targeting Doris DUPLICATE KEY tables must use deterministic Stream Load labels or INSERT OVERWRITE PARTITION for retry idempotency.",
+    "escalation_channel": "#payments-treasury-data"
+  },
+  {
+    "evidence_id": "EV-RUL-005",
+    "rule_id": "RUL-005",
+    "table_name": "ODS_INVOICES",
+    "owner": "Finance & University Billing Data Team",
+    "domain": "University",
+    "sla_time_eet": "07:30 EET",
+    "criticality": "critical",
+    "rule_type": "reconciliation",
+    "tolerance_description": "Daily SUM(ODS_INVOICES.net_amount_egp) must tie out to SUM(ODS_BALANCES.billed_principal_egp) within +/- 1,000.00 EGP after all 3 settlement batches arrive.",
+    "escalation_channel": "#finance-recon-alerts"
+  },
+  {
+    "evidence_id": "EV-RUL-006",
+    "rule_id": "RUL-006",
+    "table_name": "ODS_BALANCES",
+    "owner": "Finance & University Billing Data Team",
+    "domain": "University",
+    "sla_time_eet": "07:30 EET",
+    "criticality": "critical",
+    "rule_type": "reconciliation",
+    "tolerance_description": "ODS_BALANCES depends on all 3 daily settlement files (settlement_batch_01..03) arriving before cutoff. Late batches require an ODS_BALANCES rerun before CFO daily close and University tuition reconciliation.",
+    "escalation_channel": "#finance-recon-alerts"
+  },
+  {
+    "evidence_id": "EV-RUL-007",
+    "rule_id": "RUL-007",
+    "table_name": "DDS_UNIVERSITY_PAYROLL_TXNS",
+    "owner": "University Finance & HR Analytics",
+    "domain": "University",
+    "sla_time_eet": "08:00 EET",
+    "criticality": "medium",
+    "rule_type": "calendar_seasonality",
+    "tolerance_description": "Expected +150% to +175% row count surge on the 28th of every calendar month due to monthly University payroll disbursements. Anomaly detector requires a 28th-of-month calendar exception to prevent false positives.",
+    "escalation_channel": "#university-analytics"
+  },
+  {
+    "evidence_id": "EV-RUL-008",
+    "rule_id": "RUL-008",
+    "table_name": "ODS_LEGACY_LOAN_ARCHIVE",
+    "owner": "Unassigned / Legacy Migrations",
+    "domain": "Contact",
+    "sla_time_eet": null,
+    "criticality": "medium",
+    "rule_type": "observability_gap",
+    "tolerance_description": "Legacy Oracle archive job scheduled for decommission. Remote Airflow log retention and automated lineage registration are not yet enabled.",
+    "escalation_channel": "#legacy-migrations"
+  },
+  {
+    "evidence_id": "EV-RUL-009",
+    "rule_id": "RUL-009",
+    "table_name": "DDS_CONTACT_LEAD_SCORING",
+    "owner": "Contact Growth & Marketing Analytics",
+    "domain": "Contact",
+    "sla_time_eet": "09:00 EET",
+    "criticality": "low",
+    "rule_type": "volume_tolerance",
+    "tolerance_description": "Optional marketing column referral_campaign_code allows up to 5.0% nulls (natural fluctuation 1.2%-2.4% with ad mix). Query p95 latency hard SLA is 12.0s; 4.0s is an informational watch threshold.",
+    "escalation_channel": "#contact-growth-data"
+  }
+]

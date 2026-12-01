@@ -1,0 +1,800 @@
+{
+  "evidence_id_prefix": "EV-LIN",
+  "nodes": [
+    {
+      "id": "SQLSRV_CRM.CUSTOMER_INTERACTION_NOTES",
+      "name": "SQLSRV_CRM.CUSTOMER_INTERACTION_NOTES",
+      "layer": "SOURCE",
+      "status": "healthy",
+      "owner": "Contact CRM Platform",
+      "criticality": "high",
+      "domain": "Contact",
+      "lineage_complete": true
+    },
+    {
+      "id": "STG_CONTACT_CUSTOMER_NOTES",
+      "name": "STG_CONTACT_CUSTOMER_NOTES",
+      "layer": "STAGING",
+      "status": "failed",
+      "owner": "CRM Data Engineering (Contact)",
+      "criticality": "high",
+      "domain": "Contact",
+      "lineage_complete": true
+    },
+    {
+      "id": "ODS_CONTACT_CRM_NOTES",
+      "name": "ODS_CONTACT_CRM_NOTES",
+      "layer": "ODS",
+      "status": "degraded",
+      "owner": "CRM Data Engineering (Contact)",
+      "criticality": "high",
+      "domain": "Contact",
+      "lineage_complete": true
+    },
+    {
+      "id": "DDS_CONTACT_AGENT_PERFORMANCE",
+      "name": "DDS_CONTACT_AGENT_PERFORMANCE",
+      "layer": "DDS",
+      "status": "degraded",
+      "owner": "Contact Operations Analytics",
+      "criticality": "medium",
+      "domain": "Contact",
+      "lineage_complete": true
+    },
+    {
+      "id": "RPT_CONTACT_CALLCENTER_DAILY",
+      "name": "RPT_CONTACT_CALLCENTER_DAILY",
+      "layer": "REPORT",
+      "status": "degraded",
+      "owner": "Contact Call Center Leadership",
+      "criticality": "high",
+      "domain": "Contact",
+      "lineage_complete": true
+    },
+
+    {
+      "id": "SQLSRV_POS_GW.TXN_OUTBOX",
+      "name": "SQLSRV_POS_GW.TXN_OUTBOX",
+      "layer": "SOURCE",
+      "status": "degraded",
+      "owner": "POS Gateway Engineering",
+      "criticality": "critical",
+      "domain": "Mylo/MiniCash",
+      "lineage_complete": true
+    },
+    {
+      "id": "SQLSRV_WEB_GW.TXN_STREAM",
+      "name": "SQLSRV_WEB_GW.TXN_STREAM",
+      "layer": "SOURCE",
+      "status": "healthy",
+      "owner": "Digital Channels Engineering",
+      "criticality": "high",
+      "domain": "Mylo/MiniCash",
+      "lineage_complete": true
+    },
+    {
+      "id": "STG_GW_POS_TRANSACTIONS",
+      "name": "STG_GW_POS_TRANSACTIONS",
+      "layer": "STAGING",
+      "status": "degraded",
+      "owner": "Mylo & MiniCash Payments Data Team",
+      "criticality": "critical",
+      "domain": "Mylo/MiniCash",
+      "lineage_complete": true
+    },
+    {
+      "id": "STG_GW_WEB_TRANSACTIONS",
+      "name": "STG_GW_WEB_TRANSACTIONS",
+      "layer": "STAGING",
+      "status": "healthy",
+      "owner": "Mylo & MiniCash Payments Data Team",
+      "criticality": "high",
+      "domain": "Mylo/MiniCash",
+      "lineage_complete": true
+    },
+    {
+      "id": "GW_PROD_TRANSACTIONS",
+      "name": "GW_PROD_TRANSACTIONS",
+      "layer": "ODS",
+      "status": "failed",
+      "owner": "Mylo & MiniCash Payments Data Team",
+      "criticality": "critical",
+      "domain": "Mylo/MiniCash",
+      "lineage_complete": true
+    },
+    {
+      "id": "DDS_MYLO_MERCHANT_SETTLEMENT",
+      "name": "DDS_MYLO_MERCHANT_SETTLEMENT",
+      "layer": "DDS",
+      "status": "degraded",
+      "owner": "Mylo Merchant Analytics",
+      "criticality": "critical",
+      "domain": "Mylo/MiniCash",
+      "lineage_complete": true
+    },
+    {
+      "id": "DDS_MINICASH_PORTFOLIO_KPI",
+      "name": "DDS_MINICASH_PORTFOLIO_KPI",
+      "layer": "DDS",
+      "status": "degraded",
+      "owner": "MiniCash Portfolio Analytics",
+      "criticality": "critical",
+      "domain": "Mylo/MiniCash",
+      "lineage_complete": true
+    },
+    {
+      "id": "RPT_MYLO_DAILY_GMV",
+      "name": "RPT_MYLO_DAILY_GMV",
+      "layer": "REPORT",
+      "status": "degraded",
+      "owner": "Mylo Executive Leadership",
+      "criticality": "critical",
+      "domain": "Mylo/MiniCash",
+      "lineage_complete": true
+    },
+    {
+      "id": "RPT_MINICASH_EXEC_DASHBOARD",
+      "name": "RPT_MINICASH_EXEC_DASHBOARD",
+      "layer": "REPORT",
+      "status": "degraded",
+      "owner": "MiniCash Executive Leadership",
+      "criticality": "critical",
+      "domain": "Mylo/MiniCash",
+      "lineage_complete": true
+    },
+
+    {
+      "id": "SQLSRV_CORE.DBO_CUSTOMERS",
+      "name": "SQLSRV_CORE.DBO_CUSTOMERS",
+      "layer": "SOURCE",
+      "status": "degraded",
+      "owner": "Core Banking DBA Team",
+      "criticality": "critical",
+      "domain": "Enterprise Core",
+      "lineage_complete": true
+    },
+    {
+      "id": "STG_CORE_CUSTOMERS",
+      "name": "STG_CORE_CUSTOMERS",
+      "layer": "STAGING",
+      "status": "failed",
+      "owner": "Enterprise Core Data Platform",
+      "criticality": "critical",
+      "domain": "Enterprise Core",
+      "lineage_complete": true
+    },
+    {
+      "id": "ODS_CONTACT_CUSTOMERS",
+      "name": "ODS_CONTACT_CUSTOMERS",
+      "layer": "ODS",
+      "status": "degraded",
+      "owner": "Contact Data Engineering",
+      "criticality": "critical",
+      "domain": "Contact",
+      "lineage_complete": true
+    },
+    {
+      "id": "ODS_MYLO_CUSTOMERS",
+      "name": "ODS_MYLO_CUSTOMERS",
+      "layer": "ODS",
+      "status": "degraded",
+      "owner": "Mylo Data Engineering",
+      "criticality": "critical",
+      "domain": "Mylo/MiniCash",
+      "lineage_complete": true
+    },
+    {
+      "id": "ODS_MINICASH_BORROWERS",
+      "name": "ODS_MINICASH_BORROWERS",
+      "layer": "ODS",
+      "status": "degraded",
+      "owner": "MiniCash Data Engineering",
+      "criticality": "critical",
+      "domain": "Mylo/MiniCash",
+      "lineage_complete": true
+    },
+    {
+      "id": "ODS_UNIFIED_PARTY_360",
+      "name": "ODS_UNIFIED_PARTY_360",
+      "layer": "ODS",
+      "status": "degraded",
+      "owner": "Enterprise Core Data Platform",
+      "criticality": "critical",
+      "domain": "Enterprise Core",
+      "lineage_complete": true
+    },
+    {
+      "id": "DDS_CONTACT_ORIGINATIONS",
+      "name": "DDS_CONTACT_ORIGINATIONS",
+      "layer": "DDS",
+      "status": "degraded",
+      "owner": "Contact Credit Analytics",
+      "criticality": "high",
+      "domain": "Contact",
+      "lineage_complete": true
+    },
+    {
+      "id": "DDS_MYLO_CREDIT_RISK",
+      "name": "DDS_MYLO_CREDIT_RISK",
+      "layer": "DDS",
+      "status": "degraded",
+      "owner": "Mylo Risk Analytics",
+      "criticality": "critical",
+      "domain": "Mylo/MiniCash",
+      "lineage_complete": true
+    },
+    {
+      "id": "DDS_MINICASH_COLLECTIONS",
+      "name": "DDS_MINICASH_COLLECTIONS",
+      "layer": "DDS",
+      "status": "degraded",
+      "owner": "MiniCash Collections Analytics",
+      "criticality": "high",
+      "domain": "Mylo/MiniCash",
+      "lineage_complete": true
+    },
+    {
+      "id": "DDS_GROUP_CUSTOMER_EXPOSURE",
+      "name": "DDS_GROUP_CUSTOMER_EXPOSURE",
+      "layer": "DDS",
+      "status": "degraded",
+      "owner": "Group Risk & Compliance",
+      "criticality": "critical",
+      "domain": "Enterprise Core",
+      "lineage_complete": true
+    },
+    {
+      "id": "RPT_CONTACT_DAILY_PORTFOLIO",
+      "name": "RPT_CONTACT_DAILY_PORTFOLIO",
+      "layer": "REPORT",
+      "status": "degraded",
+      "owner": "Contact Executive Committee",
+      "criticality": "critical",
+      "domain": "Contact",
+      "lineage_complete": true
+    },
+    {
+      "id": "RPT_MYLO_RISK_COMMITTEE",
+      "name": "RPT_MYLO_RISK_COMMITTEE",
+      "layer": "REPORT",
+      "status": "degraded",
+      "owner": "Mylo Risk Committee",
+      "criticality": "critical",
+      "domain": "Mylo/MiniCash",
+      "lineage_complete": true
+    },
+    {
+      "id": "RPT_MINICASH_COLLECTIONS_TRACKER",
+      "name": "RPT_MINICASH_COLLECTIONS_TRACKER",
+      "layer": "REPORT",
+      "status": "degraded",
+      "owner": "MiniCash Collections Ops",
+      "criticality": "high",
+      "domain": "Mylo/MiniCash",
+      "lineage_complete": true
+    },
+
+    {
+      "id": "SQLSRV_PAYMENTS.PAYMENT_LEDGER",
+      "name": "SQLSRV_PAYMENTS.PAYMENT_LEDGER",
+      "layer": "SOURCE",
+      "status": "healthy",
+      "owner": "Core Payments Engineering",
+      "criticality": "critical",
+      "domain": "Mylo/MiniCash",
+      "lineage_complete": true
+    },
+    {
+      "id": "STG_PAYMENTS_DAILY",
+      "name": "STG_PAYMENTS_DAILY",
+      "layer": "STAGING",
+      "status": "healthy",
+      "owner": "Payments & Treasury Data Engineering",
+      "criticality": "critical",
+      "domain": "Mylo/MiniCash",
+      "lineage_complete": true
+    },
+    {
+      "id": "DORIS_ODS_PAYMENTS",
+      "name": "DORIS_ODS_PAYMENTS",
+      "layer": "ODS",
+      "status": "failed",
+      "owner": "Payments & Treasury Data Engineering",
+      "criticality": "critical",
+      "domain": "Mylo/MiniCash",
+      "lineage_complete": true
+    },
+    {
+      "id": "DDS_CONTACT_PAYMENT_RECON",
+      "name": "DDS_CONTACT_PAYMENT_RECON",
+      "layer": "DDS",
+      "status": "degraded",
+      "owner": "Contact Finance Analytics",
+      "criticality": "high",
+      "domain": "Contact",
+      "lineage_complete": true
+    },
+    {
+      "id": "DDS_MYLO_REPAYMENT_TRACKING",
+      "name": "DDS_MYLO_REPAYMENT_TRACKING",
+      "layer": "DDS",
+      "status": "degraded",
+      "owner": "Mylo Treasury Analytics",
+      "criticality": "high",
+      "domain": "Mylo/MiniCash",
+      "lineage_complete": true
+    },
+    {
+      "id": "RPT_CONTACT_CASH_FLOW",
+      "name": "RPT_CONTACT_CASH_FLOW",
+      "layer": "REPORT",
+      "status": "degraded",
+      "owner": "Contact Treasury",
+      "criticality": "critical",
+      "domain": "Contact",
+      "lineage_complete": true
+    },
+    {
+      "id": "RPT_MYLO_TREASURY_DAILY",
+      "name": "RPT_MYLO_TREASURY_DAILY",
+      "layer": "REPORT",
+      "status": "degraded",
+      "owner": "Mylo Treasury",
+      "criticality": "high",
+      "domain": "Mylo/MiniCash",
+      "lineage_complete": true
+    },
+
+    {
+      "id": "SQLSRV_BILLING.INVOICES",
+      "name": "SQLSRV_BILLING.INVOICES",
+      "layer": "SOURCE",
+      "status": "healthy",
+      "owner": "Billing Systems Team",
+      "criticality": "critical",
+      "domain": "University",
+      "lineage_complete": true
+    },
+    {
+      "id": "STG_BILLING_INVOICES",
+      "name": "STG_BILLING_INVOICES",
+      "layer": "STAGING",
+      "status": "healthy",
+      "owner": "Finance & University Billing Data Team",
+      "criticality": "critical",
+      "domain": "University",
+      "lineage_complete": true
+    },
+    {
+      "id": "ODS_INVOICES",
+      "name": "ODS_INVOICES",
+      "layer": "ODS",
+      "status": "failed",
+      "owner": "Finance & University Billing Data Team",
+      "criticality": "critical",
+      "domain": "University",
+      "lineage_complete": true
+    },
+    {
+      "id": "ORACLE_GL.ACCOUNT_BALANCES",
+      "name": "ORACLE_GL.ACCOUNT_BALANCES",
+      "layer": "SOURCE",
+      "status": "degraded",
+      "owner": "Oracle ERP Finance Team",
+      "criticality": "critical",
+      "domain": "University",
+      "lineage_complete": true
+    },
+    {
+      "id": "STG_SETTLEMENT_FILES",
+      "name": "STG_SETTLEMENT_FILES",
+      "layer": "STAGING",
+      "status": "degraded",
+      "owner": "Finance & University Billing Data Team",
+      "criticality": "critical",
+      "domain": "University",
+      "lineage_complete": true
+    },
+    {
+      "id": "ODS_BALANCES",
+      "name": "ODS_BALANCES",
+      "layer": "ODS",
+      "status": "failed",
+      "owner": "Finance & University Billing Data Team",
+      "criticality": "critical",
+      "domain": "University",
+      "lineage_complete": true
+    },
+    {
+      "id": "DDS_FINANCE_RECON_LEDGER",
+      "name": "DDS_FINANCE_RECON_LEDGER",
+      "layer": "DDS",
+      "status": "degraded",
+      "owner": "Group Financial Control",
+      "criticality": "critical",
+      "domain": "University",
+      "lineage_complete": true
+    },
+    {
+      "id": "RPT_UNIVERSITY_TUITION_RECON",
+      "name": "RPT_UNIVERSITY_TUITION_RECON",
+      "layer": "REPORT",
+      "status": "degraded",
+      "owner": "University Bursar & Finance",
+      "criticality": "critical",
+      "domain": "University",
+      "lineage_complete": true
+    },
+    {
+      "id": "RPT_CONTACT_CFO_DAILY_CLOSE",
+      "name": "RPT_CONTACT_CFO_DAILY_CLOSE",
+      "layer": "REPORT",
+      "status": "degraded",
+      "owner": "Contact CFO Office",
+      "criticality": "critical",
+      "domain": "Contact",
+      "lineage_complete": true
+    },
+
+    {
+      "id": "ORACLE_HR.PAYROLL_BATCHES",
+      "name": "ORACLE_HR.PAYROLL_BATCHES",
+      "layer": "SOURCE",
+      "status": "healthy",
+      "owner": "University HR Systems",
+      "criticality": "medium",
+      "domain": "University",
+      "lineage_complete": true
+    },
+    {
+      "id": "STG_UNI_PAYROLL_BATCHES",
+      "name": "STG_UNI_PAYROLL_BATCHES",
+      "layer": "STAGING",
+      "status": "healthy",
+      "owner": "University Finance & HR Analytics",
+      "criticality": "medium",
+      "domain": "University",
+      "lineage_complete": true
+    },
+    {
+      "id": "ODS_UNI_PAYROLL_TXNS",
+      "name": "ODS_UNI_PAYROLL_TXNS",
+      "layer": "ODS",
+      "status": "healthy",
+      "owner": "University Finance & HR Analytics",
+      "criticality": "medium",
+      "domain": "University",
+      "lineage_complete": true
+    },
+    {
+      "id": "DDS_UNIVERSITY_PAYROLL_TXNS",
+      "name": "DDS_UNIVERSITY_PAYROLL_TXNS",
+      "layer": "DDS",
+      "status": "degraded",
+      "owner": "University Finance & HR Analytics",
+      "criticality": "medium",
+      "domain": "University",
+      "lineage_complete": true
+    },
+    {
+      "id": "RPT_UNIVERSITY_FINANCE_MONTHLY",
+      "name": "RPT_UNIVERSITY_FINANCE_MONTHLY",
+      "layer": "REPORT",
+      "status": "healthy",
+      "owner": "University Finance Director",
+      "criticality": "medium",
+      "domain": "University",
+      "lineage_complete": true
+    },
+
+    {
+      "id": "ODS_LEGACY_LOAN_ARCHIVE",
+      "name": "ODS_LEGACY_LOAN_ARCHIVE",
+      "layer": "ODS",
+      "status": "failed",
+      "owner": "Unassigned / Legacy Migrations",
+      "criticality": "medium",
+      "domain": "Contact",
+      "lineage_complete": false
+    },
+
+    {
+      "id": "SQLSRV_MARKETING.WEB_LEADS",
+      "name": "SQLSRV_MARKETING.WEB_LEADS",
+      "layer": "SOURCE",
+      "status": "healthy",
+      "owner": "Marketing Technology Team",
+      "criticality": "low",
+      "domain": "Contact",
+      "lineage_complete": true
+    },
+    {
+      "id": "STG_CONTACT_WEB_LEADS",
+      "name": "STG_CONTACT_WEB_LEADS",
+      "layer": "STAGING",
+      "status": "healthy",
+      "owner": "Contact Growth & Marketing Analytics",
+      "criticality": "low",
+      "domain": "Contact",
+      "lineage_complete": true
+    },
+    {
+      "id": "ODS_CONTACT_LEADS",
+      "name": "ODS_CONTACT_LEADS",
+      "layer": "ODS",
+      "status": "healthy",
+      "owner": "Contact Growth & Marketing Analytics",
+      "criticality": "low",
+      "domain": "Contact",
+      "lineage_complete": true
+    },
+    {
+      "id": "DDS_CONTACT_LEAD_SCORING",
+      "name": "DDS_CONTACT_LEAD_SCORING",
+      "layer": "DDS",
+      "status": "degraded",
+      "owner": "Contact Growth & Marketing Analytics",
+      "criticality": "low",
+      "domain": "Contact",
+      "lineage_complete": true
+    },
+    {
+      "id": "RPT_CONTACT_MARKETING_FUNNEL",
+      "name": "RPT_CONTACT_MARKETING_FUNNEL",
+      "layer": "REPORT",
+      "status": "healthy",
+      "owner": "Contact Growth Leadership",
+      "criticality": "low",
+      "domain": "Contact",
+      "lineage_complete": true
+    }
+  ],
+  "edges": [
+    {
+      "source": "SQLSRV_CRM.CUSTOMER_INTERACTION_NOTES",
+      "target": "STG_CONTACT_CUSTOMER_NOTES",
+      "job_name": "dag_contact_crm_stg_load.load_customer_notes"
+    },
+    {
+      "source": "STG_CONTACT_CUSTOMER_NOTES",
+      "target": "ODS_CONTACT_CRM_NOTES",
+      "job_name": "dag_contact_crm_ods.merge_notes"
+    },
+    {
+      "source": "ODS_CONTACT_CRM_NOTES",
+      "target": "DDS_CONTACT_AGENT_PERFORMANCE",
+      "job_name": "dag_contact_dds.build_agent_performance"
+    },
+    {
+      "source": "DDS_CONTACT_AGENT_PERFORMANCE",
+      "target": "RPT_CONTACT_CALLCENTER_DAILY",
+      "job_name": "bi_refresh_contact_callcenter_daily"
+    },
+
+    {
+      "source": "SQLSRV_POS_GW.TXN_OUTBOX",
+      "target": "STG_GW_POS_TRANSACTIONS",
+      "job_name": "dag_mylo_gw_stg.extract_pos_outbox"
+    },
+    {
+      "source": "SQLSRV_WEB_GW.TXN_STREAM",
+      "target": "STG_GW_WEB_TRANSACTIONS",
+      "job_name": "dag_mylo_gw_stg.extract_web_stream"
+    },
+    {
+      "source": "STG_GW_POS_TRANSACTIONS",
+      "target": "GW_PROD_TRANSACTIONS",
+      "job_name": "dag_mylo_gw_transactions.load_ods_transactions"
+    },
+    {
+      "source": "STG_GW_WEB_TRANSACTIONS",
+      "target": "GW_PROD_TRANSACTIONS",
+      "job_name": "dag_mylo_gw_transactions.load_ods_transactions"
+    },
+    {
+      "source": "GW_PROD_TRANSACTIONS",
+      "target": "DDS_MYLO_MERCHANT_SETTLEMENT",
+      "job_name": "dag_mylo_dds.build_merchant_settlement"
+    },
+    {
+      "source": "GW_PROD_TRANSACTIONS",
+      "target": "DDS_MINICASH_PORTFOLIO_KPI",
+      "job_name": "dag_minicash_dds.build_portfolio_kpi"
+    },
+    {
+      "source": "DDS_MYLO_MERCHANT_SETTLEMENT",
+      "target": "RPT_MYLO_DAILY_GMV",
+      "job_name": "bi_refresh_mylo_daily_gmv"
+    },
+    {
+      "source": "DDS_MINICASH_PORTFOLIO_KPI",
+      "target": "RPT_MINICASH_EXEC_DASHBOARD",
+      "job_name": "bi_refresh_minicash_exec_dashboard"
+    },
+
+    {
+      "source": "SQLSRV_CORE.DBO_CUSTOMERS",
+      "target": "STG_CORE_CUSTOMERS",
+      "job_name": "dag_core_customer_master.extract_sqlsrv_to_stg"
+    },
+    {
+      "source": "STG_CORE_CUSTOMERS",
+      "target": "ODS_CONTACT_CUSTOMERS",
+      "job_name": "dag_core_customer_ods.load_contact_customers"
+    },
+    {
+      "source": "STG_CORE_CUSTOMERS",
+      "target": "ODS_MYLO_CUSTOMERS",
+      "job_name": "dag_core_customer_ods.load_mylo_customers"
+    },
+    {
+      "source": "STG_CORE_CUSTOMERS",
+      "target": "ODS_MINICASH_BORROWERS",
+      "job_name": "dag_core_customer_ods.load_minicash_borrowers"
+    },
+    {
+      "source": "STG_CORE_CUSTOMERS",
+      "target": "ODS_UNIFIED_PARTY_360",
+      "job_name": "dag_core_customer_ods.load_party_360"
+    },
+    {
+      "source": "ODS_CONTACT_CUSTOMERS",
+      "target": "DDS_CONTACT_ORIGINATIONS",
+      "job_name": "dag_contact_dds.build_originations"
+    },
+    {
+      "source": "ODS_MYLO_CUSTOMERS",
+      "target": "DDS_MYLO_CREDIT_RISK",
+      "job_name": "dag_mylo_dds.build_credit_risk"
+    },
+    {
+      "source": "ODS_MINICASH_BORROWERS",
+      "target": "DDS_MINICASH_COLLECTIONS",
+      "job_name": "dag_minicash_dds.build_collections"
+    },
+    {
+      "source": "ODS_UNIFIED_PARTY_360",
+      "target": "DDS_GROUP_CUSTOMER_EXPOSURE",
+      "job_name": "dag_group_risk_dds.build_exposure"
+    },
+    {
+      "source": "DDS_CONTACT_ORIGINATIONS",
+      "target": "RPT_CONTACT_DAILY_PORTFOLIO",
+      "job_name": "bi_refresh_contact_daily_portfolio"
+    },
+    {
+      "source": "DDS_GROUP_CUSTOMER_EXPOSURE",
+      "target": "RPT_CONTACT_DAILY_PORTFOLIO",
+      "job_name": "bi_refresh_contact_daily_portfolio"
+    },
+    {
+      "source": "DDS_MYLO_CREDIT_RISK",
+      "target": "RPT_MYLO_RISK_COMMITTEE",
+      "job_name": "bi_refresh_mylo_risk_committee"
+    },
+    {
+      "source": "DDS_GROUP_CUSTOMER_EXPOSURE",
+      "target": "RPT_MYLO_RISK_COMMITTEE",
+      "job_name": "bi_refresh_mylo_risk_committee"
+    },
+    {
+      "source": "DDS_MINICASH_COLLECTIONS",
+      "target": "RPT_MINICASH_COLLECTIONS_TRACKER",
+      "job_name": "bi_refresh_minicash_collections_tracker"
+    },
+
+    {
+      "source": "SQLSRV_PAYMENTS.PAYMENT_LEDGER",
+      "target": "STG_PAYMENTS_DAILY",
+      "job_name": "dag_payments_stg.extract_ledger"
+    },
+    {
+      "source": "STG_PAYMENTS_DAILY",
+      "target": "DORIS_ODS_PAYMENTS",
+      "job_name": "dag_payments_ods_sync.load_doris_ods_payments"
+    },
+    {
+      "source": "DORIS_ODS_PAYMENTS",
+      "target": "DDS_CONTACT_PAYMENT_RECON",
+      "job_name": "dag_contact_fin_dds.build_payment_recon"
+    },
+    {
+      "source": "DORIS_ODS_PAYMENTS",
+      "target": "DDS_MYLO_REPAYMENT_TRACKING",
+      "job_name": "dag_mylo_fin_dds.build_repayment_tracking"
+    },
+    {
+      "source": "DDS_CONTACT_PAYMENT_RECON",
+      "target": "RPT_CONTACT_CASH_FLOW",
+      "job_name": "bi_refresh_contact_cash_flow"
+    },
+    {
+      "source": "DDS_MYLO_REPAYMENT_TRACKING",
+      "target": "RPT_MYLO_TREASURY_DAILY",
+      "job_name": "bi_refresh_mylo_treasury_daily"
+    },
+
+    {
+      "source": "SQLSRV_BILLING.INVOICES",
+      "target": "STG_BILLING_INVOICES",
+      "job_name": "dag_fin_stg.extract_invoices"
+    },
+    {
+      "source": "STG_BILLING_INVOICES",
+      "target": "ODS_INVOICES",
+      "job_name": "dag_fin_ods.load_ods_invoices"
+    },
+    {
+      "source": "ORACLE_GL.ACCOUNT_BALANCES",
+      "target": "STG_SETTLEMENT_FILES",
+      "job_name": "dag_fin_stg.ingest_settlement_files"
+    },
+    {
+      "source": "STG_SETTLEMENT_FILES",
+      "target": "ODS_BALANCES",
+      "job_name": "dag_fin_ods.load_ods_balances"
+    },
+    {
+      "source": "ODS_INVOICES",
+      "target": "DDS_FINANCE_RECON_LEDGER",
+      "job_name": "dag_fin_reconciliation.reconcile_invoices_vs_balances"
+    },
+    {
+      "source": "ODS_BALANCES",
+      "target": "DDS_FINANCE_RECON_LEDGER",
+      "job_name": "dag_fin_reconciliation.reconcile_invoices_vs_balances"
+    },
+    {
+      "source": "DDS_FINANCE_RECON_LEDGER",
+      "target": "RPT_UNIVERSITY_TUITION_RECON",
+      "job_name": "bi_refresh_university_tuition_recon"
+    },
+    {
+      "source": "DDS_FINANCE_RECON_LEDGER",
+      "target": "RPT_CONTACT_CFO_DAILY_CLOSE",
+      "job_name": "bi_refresh_contact_cfo_daily_close"
+    },
+
+    {
+      "source": "ORACLE_HR.PAYROLL_BATCHES",
+      "target": "STG_UNI_PAYROLL_BATCHES",
+      "job_name": "dag_university_payroll_stg.extract_batches"
+    },
+    {
+      "source": "STG_UNI_PAYROLL_BATCHES",
+      "target": "ODS_UNI_PAYROLL_TXNS",
+      "job_name": "dag_university_payroll_ods.load_txns"
+    },
+    {
+      "source": "ODS_UNI_PAYROLL_TXNS",
+      "target": "DDS_UNIVERSITY_PAYROLL_TXNS",
+      "job_name": "dag_university_payroll_dds.build_payroll_txns"
+    },
+    {
+      "source": "DDS_UNIVERSITY_PAYROLL_TXNS",
+      "target": "RPT_UNIVERSITY_FINANCE_MONTHLY",
+      "job_name": "bi_refresh_university_finance_monthly"
+    },
+
+    {
+      "source": "SQLSRV_MARKETING.WEB_LEADS",
+      "target": "STG_CONTACT_WEB_LEADS",
+      "job_name": "dag_contact_marketing_stg.extract_web_leads"
+    },
+    {
+      "source": "STG_CONTACT_WEB_LEADS",
+      "target": "ODS_CONTACT_LEADS",
+      "job_name": "dag_contact_marketing_ods.load_leads"
+    },
+    {
+      "source": "ODS_CONTACT_LEADS",
+      "target": "DDS_CONTACT_LEAD_SCORING",
+      "job_name": "dag_contact_marketing_dds.refresh_lead_scoring"
+    },
+    {
+      "source": "DDS_CONTACT_LEAD_SCORING",
+      "target": "RPT_CONTACT_MARKETING_FUNNEL",
+      "job_name": "bi_refresh_contact_marketing_funnel"
+    }
+  ]
+}

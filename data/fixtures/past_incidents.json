@@ -1,0 +1,93 @@
+[
+  {
+    "evidence_id": "EV-HIS-001",
+    "historical_incident_id": "INC-2025-114",
+    "table_name": "STG_CONTACT_TICKET_COMMENTS",
+    "related_tables": [
+      "STG_CONTACT_CUSTOMER_NOTES",
+      "STG_CONTACT_TICKET_COMMENTS"
+    ],
+    "error_signature": "DATA_QUALITY_ERROR varchar length beyond limit utf8 arabic",
+    "resolved_at": "2025-11-12",
+    "root_cause": "Upstream SQL Server NVARCHAR(MAX) column delivered multi-byte Arabic text exceeding Doris VARCHAR(255) byte cap (Arabic takes 2 UTF-8 bytes per character).",
+    "verified_fix": "Altered Doris staging column from VARCHAR(255) to VARCHAR(2048) (or STRING) via approved DDL migration and re-ran the daily Airflow load task.",
+    "resolution_time_minutes": 42,
+    "prevention_action": "Added pre-ETL UTF-8 byte-length check before Doris Stream Load."
+  },
+  {
+    "evidence_id": "EV-HIS-002",
+    "historical_incident_id": "INC-2025-189",
+    "table_name": "GW_PROD_TRANSACTIONS",
+    "related_tables": [
+      "GW_PROD_TRANSACTIONS",
+      "STG_GW_POS_TRANSACTIONS"
+    ],
+    "error_signature": "silent volume drop pos channel cdc watermark stalled",
+    "resolved_at": "2025-12-19",
+    "root_cause": "SQL Server CDC capture agent on SQLSRV_POS_GW silently stopped advancing TXN_OUTBOX watermarks while connection checks and web channel loads remained healthy.",
+    "verified_fix": "Escalated to POS Gateway Engineering to restart the SQL Server CDC capture job, then executed incremental backfill for the stalled watermark window.",
+    "resolution_time_minutes": 78,
+    "prevention_action": "Added per-channel watermark freshness sensor alongside aggregate Soda checks."
+  },
+  {
+    "evidence_id": "EV-HIS-003",
+    "historical_incident_id": "INC-2025-142",
+    "table_name": "STG_CORE_CUSTOMERS",
+    "related_tables": [
+      "STG_CORE_CUSTOMERS",
+      "SQLSRV_CORE.DBO_CUSTOMERS"
+    ],
+    "error_signature": "ODBC_QUERY_TIMEOUT sql server lock index rebuild HYT00",
+    "resolved_at": "2025-10-03",
+    "root_cause": "SQL Server nightly clustered index rebuild job held table locks on DBO_CUSTOMERS past 03:00 EET, causing ODBC query timeout (HYT00) and cascading downstream freshness failures.",
+    "verified_fix": "Coordinated with Core Banking DBA to confirm index rebuild completion, shifted maintenance window earlier, and re-triggered dag_core_customer_master and downstream DAGs.",
+    "resolution_time_minutes": 65,
+    "prevention_action": "Scheduled index maintenance at 00:30 EET with a 90-minute buffer before 03:00 EET extraction."
+  },
+  {
+    "evidence_id": "EV-HIS-004",
+    "historical_incident_id": "INC-2025-171",
+    "table_name": "DORIS_ODS_DISBURSEMENTS",
+    "related_tables": [
+      "DORIS_ODS_PAYMENTS",
+      "DORIS_ODS_DISBURSEMENTS"
+    ],
+    "error_signature": "duplicate key surge non-idempotent retry stream load append",
+    "resolved_at": "2025-11-28",
+    "root_cause": "Transient socket reset occurred after Doris FE committed Stream Load Attempt 1; Airflow auto-retried with a new label in APPEND mode on a DUPLICATE KEY table, duplicating the entire partition.",
+    "verified_fix": "Rebuilt the affected daily partition using INSERT OVERWRITE PARTITION from clean STAGING data and updated DAG to use deterministic per-partition Stream Load labels.",
+    "resolution_time_minutes": 51,
+    "prevention_action": "Standardized deterministic Stream Load labels (table_ds) for retry idempotency."
+  },
+  {
+    "evidence_id": "EV-HIS-005",
+    "historical_incident_id": "INC-2025-198",
+    "table_name": "ODS_INVOICES",
+    "related_tables": [
+      "ODS_INVOICES",
+      "ODS_BALANCES",
+      "STG_SETTLEMENT_FILES"
+    ],
+    "error_signature": "reconciliation variance late settlement batch cutoff mismatch",
+    "resolved_at": "2026-01-14",
+    "root_cause": "Third daily settlement batch landed after the 04:00 EET ODS_BALANCES run but before the 05:00 EET ODS_INVOICES run, creating a multi-million EGP reconciliation gap while row counts appeared normal.",
+    "verified_fix": "Confirmed arrival of settlement_batch_03, re-ran ODS_BALANCES for the business date, and re-executed the cross-table reconciliation check (variance dropped to 0.00 EGP).",
+    "resolution_time_minutes": 36,
+    "prevention_action": "Recommended adding a 3-batch manifest completeness sensor before triggering ODS_BALANCES."
+  },
+  {
+    "evidence_id": "EV-HIS-006",
+    "historical_incident_id": "INC-2025-156",
+    "table_name": "ODS_UNI_PAYROLL_TXNS",
+    "related_tables": [
+      "DDS_UNIVERSITY_PAYROLL_TXNS",
+      "ODS_UNI_PAYROLL_TXNS"
+    ],
+    "error_signature": "false positive month-end payroll spike 28th calendar seasonality",
+    "resolved_at": "2025-10-28",
+    "root_cause": "Static weekday MAD volume rule did not account for recurring +160% payroll disbursement volume on the 28th of every month; all data integrity and GL checks were clean.",
+    "verified_fix": "Classified alert as false positive and calibrated the ODS_UNI_PAYROLL_TXNS anomaly rule to use a calendar-day-28 baseline.",
+    "resolution_time_minutes": 20,
+    "prevention_action": "Apply the same month-end calendar-day exception to downstream DDS_UNIVERSITY_PAYROLL_TXNS."
+  }
+]

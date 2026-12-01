@@ -1,7 +1,53 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
 [project]
 name = "dq-investigator"
 version = "0.1.0"
-requires-python = ">=3.14"
+description = "Evidence-verified AI Incident Investigator and Data Reliability Command Center"
+requires-python = ">=3.12"
 dependencies = [
-    "pydantic>=2.14.4",
+    "pydantic>=2.10",
+    "pydantic-settings>=2.7",
+    "pydantic-ai>=1.0",
+    "google-genai>=1.0",
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.32",
+    "sqlalchemy>=2.0",
+    "pymysql>=1.1",
+    "httpx>=0.28",
+    "typer>=0.15",
+    "rich>=13.9",
 ]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3",
+    "pytest-asyncio>=0.25",
+    "ruff>=0.9",
+    "mypy>=1.14",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/dq_investigator"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+mypy_path = "src"
+packages = ["dq_investigator"]
+plugins = ["pydantic.mypy"]
