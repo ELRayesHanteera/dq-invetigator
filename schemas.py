@@ -33,3 +33,21 @@ class InvestigationReport(BaseModel):
                     "when status is 'insufficient_evidence'."
                 )
         return self
+
+    @model_validator(mode="after")
+    def check_resolved_with_facts(self) -> "InvestigationReport":
+        if self.status == "resolved_hypothesis":
+            if len(self.confirmed_facts) == 0:
+                raise ValueError(
+                    "Confirmed facts must be at least 1 "
+                    "when status is 'resolved_hypothesis'."
+                )
+        return self
+
+    @model_validator(mode="after")
+    def check_high_confidence_without_evidence(self) -> "InvestigationReport":
+        for cause in self.probable_causes:
+            if cause.confidence == "high":
+                if len(cause.supporting_evidence_ids) == 0:
+                    raise ValueError("High confidence causes must have supporting evidence.")
+        return self

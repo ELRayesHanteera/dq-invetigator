@@ -15,9 +15,14 @@ def verify_report(
         cited_ids.extend(cause.supporting_evidence_ids)
 
     # 2. Flag any cited ID that doesn't exist in valid_evidence_ids (no duplicates)
+    seen_invalid: set[str] = set()
     for evidence_id in cited_ids:
-        if evidence_id not in valid_evidence_ids and evidence_id not in errors:
-            errors.append(evidence_id)
+        if evidence_id not in valid_evidence_ids and evidence_id not in seen_invalid:
+            seen_invalid.add(evidence_id)
+            errors.append(
+                f"Hallucinated evidence ID: {evidence_id}, "
+                "as it does not exist in the list of valid evidence IDs."
+            )
 
     # 3. Guardrail: can't claim a resolved hypothesis with zero confirmed facts
     if report.status == "resolved_hypothesis" and not report.confirmed_facts:
@@ -80,12 +85,16 @@ def test_hallucinated_evidence_id_fails() -> None:
 
     is_valid, errors = verify_report(report, valid_ids)
     assert is_valid is False
-    assert errors == ["ev-999"]
+    assert errors == [
+        "Hallucinated evidence ID: ev-999, "
+        "as it does not exist in the list of valid evidence IDs."
+    ]
 
 
 def test_resolved_without_facts_fails() -> None:
     valid_ids = {"ev-1"}
-    report = InvestigationReport(
+    # Use model_construct to bypass schema validation and test verify_report's guardrail directly
+    report = InvestigationReport.model_construct(
         incident_id="INC-003",
         status="resolved_hypothesis",
         summary="Duplicate records appeared in customers table.",
