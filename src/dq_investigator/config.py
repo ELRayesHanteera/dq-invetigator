@@ -18,6 +18,11 @@ def _default_fixtures_dir() -> Path:
     return Path(__file__).resolve().parents[2] / "data" / "fixtures"
 
 
+def _default_benchmark_results_path() -> Path:
+    """Resolve the repository's default `data/benchmark_results.json` file path."""
+    return Path(__file__).resolve().parents[2] / "data" / "benchmark_results.json"
+
+
 class Settings(BaseSettings):
     """Runtime settings for data backends, LLM providers, and safety limits."""
 
@@ -42,6 +47,10 @@ class Settings(BaseSettings):
 
     # Operational app store (separate from warehouse DQ tables)
     app_database_url: str = "sqlite:///./dq_investigator.db"
+    benchmark_results_path: Path | None = None
+    cors_origins: list[str] = Field(
+        default_factory=lambda: ["http://localhost:3000", "http://127.0.0.1:3000"]
+    )
 
     # Model-agnostic LLM provider configuration
     llm_provider: LLMProvider = "gemini_api"
@@ -61,6 +70,15 @@ class Settings(BaseSettings):
     def resolved_fixtures_dir(self) -> Path:
         """Return configured fixtures directory or the repository default."""
         return self.fixtures_dir if self.fixtures_dir is not None else _default_fixtures_dir()
+
+    @property
+    def resolved_benchmark_results_path(self) -> Path:
+        """Return configured benchmark results JSON path or the repository default."""
+        return (
+            self.benchmark_results_path
+            if self.benchmark_results_path is not None
+            else _default_benchmark_results_path()
+        )
 
 
 @lru_cache(maxsize=1)
