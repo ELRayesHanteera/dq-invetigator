@@ -1,0 +1,69 @@
+"""Application configuration loaded from environment variables and `.env`."""
+
+from __future__ import annotations
+
+from functools import lru_cache
+from pathlib import Path
+from typing import Literal
+
+from pydantic import Field
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+DataBackend = Literal["mock", "doris"]
+LLMProvider = Literal["gemini_api", "vertex_enterprise", "openai_compatible"]
+
+
+def _default_fixtures_dir() -> Path:
+    """Resolve the repository's default `data/fixtures` directory."""
+    return Path(__file__).resolve().parents[2] / "data" / "fixtures"
+
+
+class Settings(BaseSettings):
+    """Runtime settings for data backends, LLM providers, and safety limits."""
+
+    model_config = SettingsConfigDict(
+        env_file=".env",
+        env_file_encoding="utf-8",
+        extra="ignore",
+    )
+
+    # Data reliability read-only backend
+    data_backend: DataBackend = "mock"
+    fixtures_dir: Path | None = None
+
+    # Apache Doris read-only connection (MySQL protocol FE port 9030)
+    doris_host: str = "localhost"
+    doris_port: int = Field(default=9030, ge=1, le=65535)
+    doris_user: str = "dq_readonly"
+    doris_password: str = ""
+    doris_database: str = "dq_platform"
+    doris_query_timeout_sec: int = Field(default=15, ge=1, le=300)
+    doris_max_rows: int = Field(default=500, ge=1, le=10000)
+
+    # Operational app store (separate from warehouse DQ tables)
+    app_database_url: str = "sqlite:///./dq_investigator.db"
+
+    # Model-agnostic LLM provider configuration
+    llm_provider: LLMProvider = "gemini_api"
+    llm_model: str = "gemini-4-hydrogen"
+    gemini_api_key: str | None = None
+    vertex_project: str | None = None
+    vertex_location: str = "us-central1"
+    openai_base_url: str | None = None
+    openai_api_key: str | None = None
+
+    # Agent execution & verification budgets
+    max_tool_calls: int = Field(default=12, ge=1, le=100)
+    max_verification_retries: int = Field(default=2, ge=0, le=10)
+    agent_timeout_sec: int = Field(default=60, ge=5, le=600)
+
+    @property
+    def resolved_fixtures_dir(self) -> Path:
+        """Return configured fixtures directory or the repository default."""
+        return self.fixtures_dir if self.fixtures_dir is not None else _default_fixtures_dir()
+
+
+@lru_cache(maxsize=1)
+def get_settings() -> Settings:
+    """Return a cached Settings instance for application runtime."""
+    return Settings()
