@@ -446,6 +446,41 @@ def aggregate_benchmark(
     )
 
 
+def load_existing_case_results(
+    output_path: Path,
+    *,
+    provider: str,
+    model_name: str,
+) -> dict[str, CaseEvalResult]:
+    """Load prior per-case results for `(provider, model_name)` to support `--resume-errors`."""
+    if not output_path.exists():
+        return {}
+    raw_text = output_path.read_text(encoding="utf-8").strip()
+    if not raw_text:
+        return {}
+    parsed = json.loads(raw_text)
+    rows: list[dict[str, Any]] = []
+    if isinstance(parsed, list):
+        rows = [row for row in parsed if isinstance(row, dict)]
+    elif isinstance(parsed, dict) and isinstance(parsed.get("results"), list):
+        rows = [row for row in parsed["results"] if isinstance(row, dict)]
+
+    target_key = (provider.strip().lower(), model_name.strip().lower())
+    for row in rows:
+        row_key = (
+            str(row.get("provider", "")).strip().lower(),
+            str(row.get("model_name") or row.get("model") or "").strip().lower(),
+        )
+        if row_key == target_key:
+            prior: dict[str, CaseEvalResult] = {}
+            for item in row.get("per_case_results") or []:
+                if isinstance(item, dict):
+                    validated = CaseEvalResult.model_validate(item)
+                    prior[validated.incident_id.upper()] = validated
+            return prior
+    return {}
+
+
 def upsert_benchmark_results(
     output_path: Path,
     summary: BenchmarkSummary,
@@ -782,6 +817,14 @@ def build_arg_parser() -> argparse.ArgumentParser:
         help="Optional annotation string stored with the benchmark entry.",
     )
     parser.add_argument(
+        "--resume-errors",
+        action="store_true",
+        help=(
+            "Reuse previously completed cases from --output for the same (provider, model) "
+            "and re-run only cases that errored or were missing."
+        ),
+    )
+    parser.add_argument(
         "--no-save",
         action="store_true",
         help="Print the Markdown scorecard without modifying data/benchmark_results.json.",
@@ -851,13 +894,6 @@ def main(argv: Sequence[str] | None = None) -> int:
     case_delay_sec = max(0.0, args.case_delay_sec)
     transient_retries = max(0, args.transient_retries)
 
-    print(
-        f"Running DQ Investigator benchmark: model={selected_model} provider={selected_provider} "
-        f"cases={len(cases)} concurrency={concurrency}",
-        file=sys.stderr,
-        flush=True,
-    )
-
     def _on_progress(done: int, total: int, graded: CaseEvalResult) -> None:
         gate = (graded.verification_status or "error").upper()
         rc_tag = (
@@ -884,21 +920,72 @@ def main(argv: Sequence[str] | None = None) -> int:
     except ValueError:
         rel_dataset = str(dataset_path).replace("\\", "/")
 
-    summary = asyncio.run(
-        run_benchmark(
-            cases,
-            repo=repo,
-            model=llm_model,
-            settings=settings,
-            provider_name=selected_provider,
-            dataset_path=rel_dataset,
-            concurrency=concurrency,
-            case_delay_sec=case_delay_sec,
-            transient_retries=transient_retries,
-            notes=args.notes,
-            on_case_complete=_on_progress,
+    prior_ok_by_id: dict[str, CaseEvalResult] = {}
+    cases_to_run = cases
+    if args.resume_errors:
+        existing_cases = load_existing_case_results(
+            output_path,
+            provider=selected_provider,
+            model_name=selected_model,
         )
-    )
+        prior_ok_by_id = {
+            cid: res for cid, res in existing_cases.items() if res.schema_compliant
+        }
+        cases_to_run = [c for c in cases if c.incident_id.upper() not in prior_ok_by_id]
+
+    if cases_to_run:
+        print(
+            f"Running DQ Investigator benchmark: model={selected_model} "
+            f"provider={selected_provider} cases={len(cases_to_run)}/{len(cases)} "
+            f"concurrency={concurrency}",
+            file=sys.stderr,
+            flush=True,
+        )
+        partial_summary = asyncio.run(
+            run_benchmark(
+                cases_to_run,
+                repo=repo,
+                model=llm_model,
+                settings=settings,
+                provider_name=selected_provider,
+                dataset_path=rel_dataset,
+                concurrency=concurrency,
+                case_delay_sec=case_delay_sec,
+                transient_retries=transient_retries,
+                notes=args.notes,
+                on_case_complete=_on_progress,
+            )
+        )
+        fresh_by_id = {r.incident_id.upper(): r for r in partial_summary.per_case_results}
+        merged_results = [
+            fresh_by_id[c.incident_id.upper()]
+            if c.incident_id.upper() in fresh_by_id
+            else prior_ok_by_id[c.incident_id.upper()]
+            for c in cases
+        ]
+        summary = aggregate_benchmark(
+            merged_results,
+            model_name=partial_summary.model_name,
+            provider=selected_provider,
+            prompt_version=PROMPT_VERSION,
+            dataset_path=rel_dataset,
+            notes=args.notes,
+        )
+    else:
+        print(
+            f"All {len(cases)} cases already completed cleanly for {selected_model}.",
+            file=sys.stderr,
+            flush=True,
+        )
+        merged_results = [prior_ok_by_id[c.incident_id.upper()] for c in cases]
+        summary = aggregate_benchmark(
+            merged_results,
+            model_name=selected_model,
+            provider=selected_provider,
+            prompt_version=PROMPT_VERSION,
+            dataset_path=rel_dataset,
+            notes=args.notes,
+        )
 
     all_rows: list[dict[str, Any]] | None = None
     if not args.no_save:

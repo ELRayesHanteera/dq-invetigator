@@ -32,6 +32,7 @@ from evals.benchmark import (
     grade_case,
     infer_deployment_tier,
     load_eval_dataset,
+    load_existing_case_results,
     match_root_cause_keywords,
     parse_transient_retry_delay_sec,
     render_markdown_scorecard,
@@ -663,3 +664,48 @@ def test_parse_transient_retry_delay_handles_503_rpm_and_daily_quota() -> None:
 
     err_other = ValueError("Invalid API key")
     assert parse_transient_retry_delay_sec(err_other, 0) is None
+
+
+def test_load_existing_case_results_for_resume_errors(tmp_path: Path) -> None:
+    bench_path = tmp_path / "bench.json"
+    assert load_existing_case_results(bench_path, provider="gemini_api", model_name="m") == {}
+
+    summary = aggregate_benchmark(
+        [
+            CaseEvalResult(
+                incident_id="INC-2026-001",
+                expected_status="resolved_hypothesis",
+                actual_status="resolved_hypothesis",
+                verification_status="verified",
+                schema_compliant=True,
+                first_pass_valid=True,
+                final_valid=True,
+                abstention_correct=True,
+                root_cause_matched=True,
+                impact_f1=1.0,
+                tool_citation_compliant=True,
+                latency_ms=1000.0,
+            ),
+            CaseEvalResult(
+                incident_id="INC-2026-002",
+                expected_status="resolved_hypothesis",
+                schema_compliant=False,
+                first_pass_valid=False,
+                final_valid=False,
+                abstention_correct=False,
+                root_cause_matched=False,
+                error_message="429",
+            ),
+        ],
+        model_name="gemini-3.5-flash-lite",
+        provider="gemini_api",
+    )
+    upsert_benchmark_results(bench_path, summary)
+    loaded = load_existing_case_results(
+        bench_path,
+        provider="gemini_api",
+        model_name="gemini-3.5-flash-lite",
+    )
+    assert set(loaded.keys()) == {"INC-2026-001", "INC-2026-002"}
+    assert loaded["INC-2026-001"].schema_compliant is True
+    assert loaded["INC-2026-002"].schema_compliant is False
