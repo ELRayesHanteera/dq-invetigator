@@ -23,7 +23,7 @@ from dq_investigator.repositories.doris_repo import (
     build_doris_url,
     validate_and_prepare_read_only_sql,
 )
-from dq_investigator.repositories.mock_repo import MockRepository
+from dq_investigator.repositories.mock_repo import MockRepository, build_eval_repository
 
 __all__ = [
     "AirflowLogExcerpt",
@@ -45,5 +45,6 @@ __all__ = [
     "PipelineLayer",
     "ReadOnlyViolationError",
     "build_doris_url",
+    "build_eval_repository",
     "validate_and_prepare_read_only_sql",
 ]

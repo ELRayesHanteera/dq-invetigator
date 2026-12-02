@@ -18,6 +18,16 @@ def _default_fixtures_dir() -> Path:
     return Path(__file__).resolve().parents[2] / "data" / "fixtures"
 
 
+def _default_eval_fixtures_dir() -> Path:
+    """Resolve the repository's default `data/eval_fixtures` directory."""
+    return Path(__file__).resolve().parents[2] / "data" / "eval_fixtures"
+
+
+def _default_eval_dataset_path() -> Path:
+    """Resolve the repository's default `data/eval_dataset.jsonl` file path."""
+    return Path(__file__).resolve().parents[2] / "data" / "eval_dataset.jsonl"
+
+
 def _default_benchmark_results_path() -> Path:
     """Resolve the repository's default `data/benchmark_results.json` file path."""
     return Path(__file__).resolve().parents[2] / "data" / "benchmark_results.json"
@@ -35,6 +45,8 @@ class Settings(BaseSettings):
     # Data reliability read-only backend
     data_backend: DataBackend = "mock"
     fixtures_dir: Path | None = None
+    eval_fixtures_dir: Path | None = None
+    eval_dataset_path: Path | None = None
 
     # Apache Doris read-only connection (MySQL protocol FE port 9030)
     doris_host: str = "localhost"
@@ -70,6 +82,24 @@ class Settings(BaseSettings):
     def resolved_fixtures_dir(self) -> Path:
         """Return configured fixtures directory or the repository default."""
         return self.fixtures_dir if self.fixtures_dir is not None else _default_fixtures_dir()
+
+    @property
+    def resolved_eval_fixtures_dir(self) -> Path:
+        """Return configured evaluation fixtures overlay directory or the repository default."""
+        return (
+            self.eval_fixtures_dir
+            if self.eval_fixtures_dir is not None
+            else _default_eval_fixtures_dir()
+        )
+
+    @property
+    def resolved_eval_dataset_path(self) -> Path:
+        """Return configured golden evaluation dataset JSONL path or the repository default."""
+        return (
+            self.eval_dataset_path
+            if self.eval_dataset_path is not None
+            else _default_eval_dataset_path()
+        )
 
     @property
     def resolved_benchmark_results_path(self) -> Path:

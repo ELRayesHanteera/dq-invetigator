@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import re
 from collections import deque
+from collections.abc import Sequence
 from pathlib import Path
 from typing import Any
 
@@ -12,6 +13,7 @@ from dq_investigator.config import Settings
 from dq_investigator.repositories.base import (
     AirflowLogExcerpt,
     BusinessRule,
+    DataReliabilityRepository,
     FailedCheckRecord,
     HistoricalIncident,
     IncidentDetail,
@@ -118,12 +120,18 @@ def build_lineage_evidence_id(prefix: str, table_name: str) -> str:
 
 
 class MockRepository:
-    """Read-only repository backed by JSON fixtures in `data/fixtures/`."""
+    """Read-only repository backed by JSON fixtures in `data/fixtures/` (plus optional overlays)."""
 
-    def __init__(self, fixtures_dir: Path | None = None) -> None:
+    def __init__(
+        self,
+        fixtures_dir: Path | None = None,
+        *,
+        extra_fixtures_dirs: Sequence[Path] | None = None,
+    ) -> None:
         self._fixtures_dir = (
             fixtures_dir if fixtures_dir is not None else Settings().resolved_fixtures_dir
         )
+        self._extra_fixtures_dirs: tuple[Path, ...] = tuple(extra_fixtures_dirs or ())
         self._incidents: list[IncidentDetail] = []
         self._incidents_by_id: dict[str, IncidentDetail] = {}
         self._checks: list[FailedCheckRecord] = []
@@ -137,23 +145,26 @@ class MockRepository:
         self._past_incidents: list[HistoricalIncident] = []
         self._load_fixtures()
 
-    def _read_json(self, filename: str) -> Any:
-        path = self._fixtures_dir / filename
+    def _read_json(self, directory: Path, filename: str) -> Any:
+        path = directory / filename
         if not path.exists():
             raise FileNotFoundError(f"Fixture file not found: {path}")
         return json.loads(path.read_text(encoding="utf-8"))
 
-    def _load_fixtures(self) -> None:
-        raw_incidents: list[dict[str, Any]] = self._read_json("incidents.json")
-        self._incidents = [IncidentDetail.model_validate(item) for item in raw_incidents]
-        self._incidents_by_id = {
-            inc.incident_id.lower(): inc for inc in self._incidents
-        }
+    def _load_fixtures_from_dir(self, directory: Path, *, is_primary: bool) -> None:
+        raw_incidents: list[dict[str, Any]] = self._read_json(directory, "incidents.json")
+        for item in raw_incidents:
+            inc = IncidentDetail.model_validate(item)
+            key = inc.incident_id.lower()
+            if key in self._incidents_by_id:
+                raise ValueError(f"Duplicate incident_id '{inc.incident_id}' in {directory}")
+            self._incidents.append(inc)
+            self._incidents_by_id[key] = inc
 
-        raw_checks: list[dict[str, Any]] = self._read_json("checks.json")
-        self._checks = [FailedCheckRecord.model_validate(item) for item in raw_checks]
+        raw_checks: list[dict[str, Any]] = self._read_json(directory, "checks.json")
+        self._checks.extend(FailedCheckRecord.model_validate(item) for item in raw_checks)
 
-        raw_metrics: list[dict[str, Any]] = self._read_json("metrics.json")
+        raw_metrics: list[dict[str, Any]] = self._read_json(directory, "metrics.json")
         for series in raw_metrics:
             evidence_id = str(series["evidence_id"])
             table_name = str(series["table_name"])
@@ -174,25 +185,31 @@ class MockRepository:
             points.sort(key=lambda p: p.metric_date)
             self._metrics[(table_name.lower(), metric_name.lower())] = points
 
-        raw_logs: list[dict[str, Any]] = self._read_json("airflow_logs.json")
-        self._logs = [AirflowLogExcerpt.model_validate(item) for item in raw_logs]
+        raw_logs: list[dict[str, Any]] = self._read_json(directory, "airflow_logs.json")
+        self._logs.extend(AirflowLogExcerpt.model_validate(item) for item in raw_logs)
 
-        raw_lineage: dict[str, Any] = self._read_json("lineage.json")
-        self._lineage_prefix = str(raw_lineage.get("evidence_id_prefix", "EV-LIN"))
+        raw_lineage: dict[str, Any] = self._read_json(directory, "lineage.json")
+        if is_primary:
+            self._lineage_prefix = str(raw_lineage.get("evidence_id_prefix", "EV-LIN"))
         for raw_node in raw_lineage.get("nodes", []):
             node = LineageNode.model_validate(raw_node)
             self._lineage_nodes[node.id] = node
             self._lineage_nodes_lower[node.id.lower()] = node.id
             self._lineage_nodes_lower[node.name.lower()] = node.id
-        self._lineage_edges = [
+        self._lineage_edges.extend(
             LineageEdge.model_validate(raw_edge) for raw_edge in raw_lineage.get("edges", [])
-        ]
+        )
 
-        raw_rules: list[dict[str, Any]] = self._read_json("business_rules.json")
-        self._rules = [BusinessRule.model_validate(item) for item in raw_rules]
+        raw_rules: list[dict[str, Any]] = self._read_json(directory, "business_rules.json")
+        self._rules.extend(BusinessRule.model_validate(item) for item in raw_rules)
 
-        raw_past: list[dict[str, Any]] = self._read_json("past_incidents.json")
-        self._past_incidents = [HistoricalIncident.model_validate(item) for item in raw_past]
+        raw_past: list[dict[str, Any]] = self._read_json(directory, "past_incidents.json")
+        self._past_incidents.extend(HistoricalIncident.model_validate(item) for item in raw_past)
+
+    def _load_fixtures(self) -> None:
+        self._load_fixtures_from_dir(self._fixtures_dir, is_primary=True)
+        for extra_dir in self._extra_fixtures_dirs:
+            self._load_fixtures_from_dir(extra_dir, is_primary=False)
 
     def list_incidents(self, status: str | None = None) -> list[IncidentSummary]:
         status_filter = status.strip().lower() if status is not None and status.strip() else None
@@ -336,3 +353,26 @@ class MockRepository:
                 scored.append((score, record.model_copy(update={"similarity_score": score})))
         scored.sort(key=lambda pair: (-pair[0], pair[1].resolved_at), reverse=False)
         return [item for _, item in scored]
+
+
+def build_eval_repository(settings: Settings | None = None) -> DataReliabilityRepository:
+    """Build the read-only repository used by automated evaluation suites.
+
+    When `data_backend == "mock"`, overlays `data/eval_fixtures/` onto the 8 base scenarios in
+    `data/fixtures/` so all 20 golden evaluation cases are served through the standard
+    `DataReliabilityRepository` interface without direct fixture reads in `evals/`.
+    """
+    resolved = settings if settings is not None else Settings()
+    if resolved.data_backend == "doris":
+        from dq_investigator.repositories.doris_repo import DorisRepository
+
+        return DorisRepository(resolved)
+
+    extra_dirs: list[Path] = []
+    eval_dir = resolved.resolved_eval_fixtures_dir
+    if eval_dir.exists():
+        extra_dirs.append(eval_dir)
+    return MockRepository(
+        resolved.resolved_fixtures_dir,
+        extra_fixtures_dirs=extra_dirs,
+    )

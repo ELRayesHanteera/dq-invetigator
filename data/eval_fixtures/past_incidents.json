@@ -1,0 +1,120 @@
+[
+  {
+    "evidence_id": "EV-HIS-101",
+    "historical_incident_id": "INC-2025-210",
+    "table_name": "STG_MYLO_REPAYMENT_SCHEDULES",
+    "related_tables": [
+      "STG_MYLO_INSTALLMENT_SCHEDULES",
+      "STG_MYLO_REPAYMENT_SCHEDULES"
+    ],
+    "error_signature": "DECIMAL_OVERFLOW schema type drift precision mismatch doris stream load",
+    "resolved_at": "2025-11-18",
+    "root_cause": "Upstream SQL Server monetary column widened from DECIMAL(12,2) to DECIMAL(18,4) without coordinating Doris staging DDL, causing DECIMAL_OVERFLOW Stream Load aborts.",
+    "verified_fix": "Executed approved ALTER TABLE to widen Doris STAGING/ODS column to DECIMAL(18,4) and re-ran the daily Stream Load.",
+    "resolution_time_minutes": 38,
+    "prevention_action": "Enabled pre-ETL decimal precision/scale diff checks."
+  },
+  {
+    "evidence_id": "EV-HIS-102",
+    "historical_incident_id": "INC-2025-224",
+    "table_name": "ODS_CONTACT_COLLECTIONS",
+    "related_tables": [
+      "ODS_CONTACT_DISBURSEMENTS",
+      "ODS_CONTACT_COLLECTIONS"
+    ],
+    "error_signature": "timezone date parameter bug utc eet cutoff partition shift",
+    "resolved_at": "2025-12-04",
+    "root_cause": "Airflow DAG template passed raw UTC {{ ds }} instead of Africa/Cairo (EET UTC+2) business date boundaries, shifting 22:00-23:59 EET rows into the next day partition.",
+    "verified_fix": "Restored explicit Africa/Cairo timezone conversion in the DAG SQL window and backfilled the affected two consecutive daily partitions.",
+    "resolution_time_minutes": 44,
+    "prevention_action": "Added Soda 24h EET business-date boundary coverage test."
+  },
+  {
+    "evidence_id": "EV-HIS-103",
+    "historical_incident_id": "INC-2025-231",
+    "table_name": "STG_MINICASH_CLICKSTREAM_EVENTS",
+    "related_tables": [
+      "STG_MINICASH_CLICKSTREAM_EVENTS",
+      "ODS_MINICASH_APP_EVENTS"
+    ],
+    "error_signature": "partial parquet minio s3 broker load corrupt footer 503 slowdown",
+    "resolved_at": "2025-12-22",
+    "root_cause": "MinIO S3 throttling (503 SlowDown) interrupted upstream Parquet multipart upload, leaving trailing shards corrupted and causing partial Doris Broker Load ingestion.",
+    "verified_fix": "Re-exported the corrupted Parquet shards to MinIO, verified manifest checksums for all 16 files, and executed INSERT OVERWRITE PARTITION backfill.",
+    "resolution_time_minutes": 61,
+    "prevention_action": "Enforced atomic manifest shard count verification before ODS promotion."
+  },
+  {
+    "evidence_id": "EV-HIS-104",
+    "historical_incident_id": "INC-2026-000A",
+    "table_name": "ODS_UNIVERSITY_STUDENT_ENROLLMENTS",
+    "related_tables": [
+      "ODS_UNIVERSITY_STUDENT_ENROLLMENTS",
+      "STG_UNI_ENROLLMENTS"
+    ],
+    "error_signature": "upstream silent schema drop missing column 100 percent null oracle view",
+    "resolved_at": "2026-01-19",
+    "root_cause": "Oracle SIS view upgrade dropped a column silently while permissive staging projection filled it with NULLs across 100% of rows.",
+    "verified_fix": "Escalated to University SIS Engineering to restore the column in ORACLE_SIS view, switched loader to strict schema mode, and backfilled the partition.",
+    "resolution_time_minutes": 85,
+    "prevention_action": "Added pre-ETL source view column contract check."
+  },
+  {
+    "evidence_id": "EV-HIS-105",
+    "historical_incident_id": "INC-2025-245",
+    "table_name": "STG_ORACLE_GL_JOURNALS",
+    "related_tables": [
+      "STG_ORACLE_GL_JOURNALS",
+      "ODS_GL_JOURNALS"
+    ],
+    "error_signature": "ORA-12516 oracle tns listener connection pool exhaustion extract failed",
+    "resolved_at": "2025-12-31",
+    "root_cause": "Month-end Oracle ERP batch jobs saturated the database PROCESSES/SESSIONS ceiling, causing ORA-12516 listener rejections during GL extract.",
+    "verified_fix": "Coordinated with Oracle ERP DBA to confirm session pool headroom and re-triggered dag_oracle_gl_stg.extract_gl_journals.",
+    "resolution_time_minutes": 52,
+    "prevention_action": "Recommended dedicated ETL service resource pool with retry backoff."
+  },
+  {
+    "evidence_id": "EV-HIS-106",
+    "historical_incident_id": "INC-2026-000B",
+    "table_name": "DORIS_ODS_CARD_AUTH_LOGS",
+    "related_tables": [
+      "DORIS_ODS_CARD_AUTH_LOGS"
+    ],
+    "error_signature": "NO_PARTITION_FOR_VALUE doris dynamic partition disabled month rollover",
+    "resolved_at": "2026-02-01",
+    "root_cause": "Doris dynamic_partition.enable was left disabled after table maintenance, leaving no partition for the new month and triggering NO_PARTITION_FOR_VALUE.",
+    "verified_fix": "Added the missing monthly partition via approved ALTER TABLE ADD PARTITION, re-enabled dynamic_partition.enable=true, and re-ran Stream Load.",
+    "resolution_time_minutes": 29,
+    "prevention_action": "Added pre-ETL partition availability guard prior to month boundaries."
+  },
+  {
+    "evidence_id": "EV-HIS-107",
+    "historical_incident_id": "INC-2025-252",
+    "table_name": "DDS_CONTACT_LOAN_DELINQUENCY",
+    "related_tables": [
+      "DDS_CONTACT_LOAN_DELINQUENCY",
+      "STG_CORE_BRANCHES"
+    ],
+    "error_signature": "referential integrity unmatched branch_id full refresh deleted archived dimension",
+    "resolved_at": "2025-11-05",
+    "root_cause": "Full-refresh staging job filtered WHERE is_active = 1 on reference dimension STG_CORE_BRANCHES, removing closed branch codes still referenced by active legacy loans.",
+    "verified_fix": "Removed the is_active=1 exclusion filter on STG_CORE_BRANCHES, reloaded archived branch keys, and rebuilt DDS_CONTACT_LOAN_DELINQUENCY.",
+    "resolution_time_minutes": 47,
+    "prevention_action": "Added Soda reference-key retention check on STG_CORE_BRANCHES."
+  },
+  {
+    "evidence_id": "EV-HIS-108",
+    "historical_incident_id": "INC-2025-260",
+    "table_name": "DDS_CONTACT_BRANCH_WALKINS",
+    "related_tables": [
+      "DDS_CONTACT_BRANCH_WALKINS"
+    ],
+    "error_signature": "false positive public holiday branch closure volume drop calendar seasonality",
+    "resolved_at": "2025-07-23",
+    "root_cause": "Holiday-unaware weekday MAD rule triggered a false-positive volume drop alert on an Egyptian national bank holiday when physical branches were closed.",
+    "verified_fix": "Confirmed all integrity checks and kiosk tie-outs were clean and calibrated the anomaly detector to incorporate the Egyptian public holiday calendar.",
+    "resolution_time_minutes": 18,
+    "prevention_action": "Maintain national bank holiday exception calendar in MAD anomaly config."
+  }
+]

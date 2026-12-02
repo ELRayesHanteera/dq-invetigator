@@ -1,0 +1,732 @@
+{
+  "evidence_id_prefix": "EV-LIN",
+  "nodes": [
+    {
+      "id": "SQLSRV_MYLO.INSTALLMENT_SCHEDULES",
+      "name": "SQLSRV_MYLO.INSTALLMENT_SCHEDULES",
+      "layer": "SOURCE",
+      "status": "healthy",
+      "owner": "Mylo Loan Servicing Engineering",
+      "criticality": "high",
+      "domain": "Mylo/MiniCash",
+      "lineage_complete": true
+    },
+    {
+      "id": "STG_MYLO_INSTALLMENT_SCHEDULES",
+      "name": "STG_MYLO_INSTALLMENT_SCHEDULES",
+      "layer": "STAGING",
+      "status": "failed",
+      "owner": "Mylo Data Engineering",
+      "criticality": "high",
+      "domain": "Mylo/MiniCash",
+      "lineage_complete": true
+    },
+    {
+      "id": "ODS_MYLO_INSTALLMENTS",
+      "name": "ODS_MYLO_INSTALLMENTS",
+      "layer": "ODS",
+      "status": "degraded",
+      "owner": "Mylo Data Engineering",
+      "criticality": "high",
+      "domain": "Mylo/MiniCash",
+      "lineage_complete": true
+    },
+    {
+      "id": "DDS_MYLO_LOAN_BOOK",
+      "name": "DDS_MYLO_LOAN_BOOK",
+      "layer": "DDS",
+      "status": "degraded",
+      "owner": "Mylo Credit Analytics",
+      "criticality": "high",
+      "domain": "Mylo/MiniCash",
+      "lineage_complete": true
+    },
+    {
+      "id": "RPT_MYLO_PORTFOLIO_YIELD",
+      "name": "RPT_MYLO_PORTFOLIO_YIELD",
+      "layer": "REPORT",
+      "status": "degraded",
+      "owner": "Mylo Finance Leadership",
+      "criticality": "high",
+      "domain": "Mylo/MiniCash",
+      "lineage_complete": true
+    },
+
+    {
+      "id": "SQLSRV_CONTACT.DISBURSEMENTS",
+      "name": "SQLSRV_CONTACT.DISBURSEMENTS",
+      "layer": "SOURCE",
+      "status": "healthy",
+      "owner": "Contact Core Lending Team",
+      "criticality": "high",
+      "domain": "Contact",
+      "lineage_complete": true
+    },
+    {
+      "id": "STG_CONTACT_DISBURSEMENTS",
+      "name": "STG_CONTACT_DISBURSEMENTS",
+      "layer": "STAGING",
+      "status": "healthy",
+      "owner": "Contact Data Engineering",
+      "criticality": "high",
+      "domain": "Contact",
+      "lineage_complete": true
+    },
+    {
+      "id": "ODS_CONTACT_DISBURSEMENTS",
+      "name": "ODS_CONTACT_DISBURSEMENTS",
+      "layer": "ODS",
+      "status": "failed",
+      "owner": "Contact Data Engineering",
+      "criticality": "high",
+      "domain": "Contact",
+      "lineage_complete": true
+    },
+    {
+      "id": "DDS_CONTACT_DISBURSEMENT_DAILY",
+      "name": "DDS_CONTACT_DISBURSEMENT_DAILY",
+      "layer": "DDS",
+      "status": "degraded",
+      "owner": "Contact Commercial Analytics",
+      "criticality": "high",
+      "domain": "Contact",
+      "lineage_complete": true
+    },
+    {
+      "id": "RPT_CONTACT_DISBURSEMENT_EXEC",
+      "name": "RPT_CONTACT_DISBURSEMENT_EXEC",
+      "layer": "REPORT",
+      "status": "degraded",
+      "owner": "Contact Commercial Leadership",
+      "criticality": "high",
+      "domain": "Contact",
+      "lineage_complete": true
+    },
+
+    {
+      "id": "MINIO_S3.CLICKSTREAM_PARQUET",
+      "name": "MINIO_S3.CLICKSTREAM_PARQUET",
+      "layer": "SOURCE",
+      "status": "degraded",
+      "owner": "Data Lake Storage Platform",
+      "criticality": "high",
+      "domain": "Mylo/MiniCash",
+      "lineage_complete": true
+    },
+    {
+      "id": "STG_MINICASH_CLICKSTREAM_EVENTS",
+      "name": "STG_MINICASH_CLICKSTREAM_EVENTS",
+      "layer": "STAGING",
+      "status": "failed",
+      "owner": "MiniCash Digital Data Team",
+      "criticality": "high",
+      "domain": "Mylo/MiniCash",
+      "lineage_complete": true
+    },
+    {
+      "id": "ODS_MINICASH_APP_EVENTS",
+      "name": "ODS_MINICASH_APP_EVENTS",
+      "layer": "ODS",
+      "status": "degraded",
+      "owner": "MiniCash Digital Data Team",
+      "criticality": "high",
+      "domain": "Mylo/MiniCash",
+      "lineage_complete": true
+    },
+    {
+      "id": "DDS_MINICASH_FUNNEL_KPI",
+      "name": "DDS_MINICASH_FUNNEL_KPI",
+      "layer": "DDS",
+      "status": "degraded",
+      "owner": "MiniCash Product Analytics",
+      "criticality": "medium",
+      "domain": "Mylo/MiniCash",
+      "lineage_complete": true
+    },
+    {
+      "id": "RPT_MINICASH_DIGITAL_CONVERSION",
+      "name": "RPT_MINICASH_DIGITAL_CONVERSION",
+      "layer": "REPORT",
+      "status": "degraded",
+      "owner": "MiniCash Growth Leadership",
+      "criticality": "high",
+      "domain": "Mylo/MiniCash",
+      "lineage_complete": true
+    },
+
+    {
+      "id": "ORACLE_SIS.V_STUDENT_ENROLLMENTS",
+      "name": "ORACLE_SIS.V_STUDENT_ENROLLMENTS",
+      "layer": "SOURCE",
+      "status": "degraded",
+      "owner": "University SIS Engineering",
+      "criticality": "high",
+      "domain": "University",
+      "lineage_complete": true
+    },
+    {
+      "id": "STG_UNI_ENROLLMENTS",
+      "name": "STG_UNI_ENROLLMENTS",
+      "layer": "STAGING",
+      "status": "degraded",
+      "owner": "University Data Engineering",
+      "criticality": "high",
+      "domain": "University",
+      "lineage_complete": true
+    },
+    {
+      "id": "ODS_UNIVERSITY_STUDENT_ENROLLMENTS",
+      "name": "ODS_UNIVERSITY_STUDENT_ENROLLMENTS",
+      "layer": "ODS",
+      "status": "failed",
+      "owner": "University Data Engineering",
+      "criticality": "high",
+      "domain": "University",
+      "lineage_complete": true
+    },
+    {
+      "id": "DDS_UNIVERSITY_TUITION_AID",
+      "name": "DDS_UNIVERSITY_TUITION_AID",
+      "layer": "DDS",
+      "status": "degraded",
+      "owner": "University Financial Aid Analytics",
+      "criticality": "high",
+      "domain": "University",
+      "lineage_complete": true
+    },
+    {
+      "id": "RPT_UNIVERSITY_SCHOLARSHIP_SUMMARY",
+      "name": "RPT_UNIVERSITY_SCHOLARSHIP_SUMMARY",
+      "layer": "REPORT",
+      "status": "degraded",
+      "owner": "University Provost & Bursar",
+      "criticality": "high",
+      "domain": "University",
+      "lineage_complete": true
+    },
+
+    {
+      "id": "ORACLE_ERP.GL_JE_LINES",
+      "name": "ORACLE_ERP.GL_JE_LINES",
+      "layer": "SOURCE",
+      "status": "degraded",
+      "owner": "Oracle ERP DBA Team",
+      "criticality": "critical",
+      "domain": "Enterprise Core",
+      "lineage_complete": true
+    },
+    {
+      "id": "STG_ORACLE_GL_JOURNALS",
+      "name": "STG_ORACLE_GL_JOURNALS",
+      "layer": "STAGING",
+      "status": "failed",
+      "owner": "Enterprise Core Finance Data",
+      "criticality": "critical",
+      "domain": "Enterprise Core",
+      "lineage_complete": true
+    },
+    {
+      "id": "ODS_GL_JOURNALS",
+      "name": "ODS_GL_JOURNALS",
+      "layer": "ODS",
+      "status": "degraded",
+      "owner": "Enterprise Core Finance Data",
+      "criticality": "critical",
+      "domain": "Enterprise Core",
+      "lineage_complete": true
+    },
+    {
+      "id": "DDS_GL_TRIAL_BALANCE",
+      "name": "DDS_GL_TRIAL_BALANCE",
+      "layer": "DDS",
+      "status": "degraded",
+      "owner": "Group Financial Control",
+      "criticality": "critical",
+      "domain": "Enterprise Core",
+      "lineage_complete": true
+    },
+    {
+      "id": "RPT_GROUP_TRIAL_BALANCE",
+      "name": "RPT_GROUP_TRIAL_BALANCE",
+      "layer": "REPORT",
+      "status": "degraded",
+      "owner": "Group CFO Office",
+      "criticality": "critical",
+      "domain": "Enterprise Core",
+      "lineage_complete": true
+    },
+
+    {
+      "id": "SQLSRV_CARDS.AUTH_SWITCH",
+      "name": "SQLSRV_CARDS.AUTH_SWITCH",
+      "layer": "SOURCE",
+      "status": "healthy",
+      "owner": "Card Switch Engineering",
+      "criticality": "critical",
+      "domain": "Mylo/MiniCash",
+      "lineage_complete": true
+    },
+    {
+      "id": "STG_CARD_AUTH_LOGS",
+      "name": "STG_CARD_AUTH_LOGS",
+      "layer": "STAGING",
+      "status": "healthy",
+      "owner": "Cards & Payments Data Team",
+      "criticality": "critical",
+      "domain": "Mylo/MiniCash",
+      "lineage_complete": true
+    },
+    {
+      "id": "DORIS_ODS_CARD_AUTH_LOGS",
+      "name": "DORIS_ODS_CARD_AUTH_LOGS",
+      "layer": "ODS",
+      "status": "failed",
+      "owner": "Cards & Payments Data Team",
+      "criticality": "critical",
+      "domain": "Mylo/MiniCash",
+      "lineage_complete": true
+    },
+    {
+      "id": "DDS_CARD_FRAUD_MONITOR",
+      "name": "DDS_CARD_FRAUD_MONITOR",
+      "layer": "DDS",
+      "status": "degraded",
+      "owner": "Fraud & Risk Analytics",
+      "criticality": "critical",
+      "domain": "Mylo/MiniCash",
+      "lineage_complete": true
+    },
+    {
+      "id": "RPT_CARD_OPS_DAILY",
+      "name": "RPT_CARD_OPS_DAILY",
+      "layer": "REPORT",
+      "status": "degraded",
+      "owner": "Card Operations Leadership",
+      "criticality": "critical",
+      "domain": "Mylo/MiniCash",
+      "lineage_complete": true
+    },
+
+    {
+      "id": "SQLSRV_CORE.DBO_BRANCHES",
+      "name": "SQLSRV_CORE.DBO_BRANCHES",
+      "layer": "SOURCE",
+      "status": "healthy",
+      "owner": "Core Banking DBA Team",
+      "criticality": "high",
+      "domain": "Contact",
+      "lineage_complete": true
+    },
+    {
+      "id": "STG_CORE_BRANCHES",
+      "name": "STG_CORE_BRANCHES",
+      "layer": "STAGING",
+      "status": "degraded",
+      "owner": "Contact Data Engineering",
+      "criticality": "high",
+      "domain": "Contact",
+      "lineage_complete": true
+    },
+    {
+      "id": "ODS_CONTACT_LOANS",
+      "name": "ODS_CONTACT_LOANS",
+      "layer": "ODS",
+      "status": "healthy",
+      "owner": "Contact Data Engineering",
+      "criticality": "high",
+      "domain": "Contact",
+      "lineage_complete": true
+    },
+    {
+      "id": "DDS_CONTACT_LOAN_DELINQUENCY",
+      "name": "DDS_CONTACT_LOAN_DELINQUENCY",
+      "layer": "DDS",
+      "status": "failed",
+      "owner": "Contact Credit Risk Analytics",
+      "criticality": "high",
+      "domain": "Contact",
+      "lineage_complete": true
+    },
+    {
+      "id": "RPT_CONTACT_NPL_MONITOR",
+      "name": "RPT_CONTACT_NPL_MONITOR",
+      "layer": "REPORT",
+      "status": "degraded",
+      "owner": "Contact Risk Committee",
+      "criticality": "high",
+      "domain": "Contact",
+      "lineage_complete": true
+    },
+
+    {
+      "id": "SQLSRV_BRANCHES.WALKIN_EVENTS",
+      "name": "SQLSRV_BRANCHES.WALKIN_EVENTS",
+      "layer": "SOURCE",
+      "status": "healthy",
+      "owner": "Branch Operations Tech",
+      "criticality": "medium",
+      "domain": "Contact",
+      "lineage_complete": true
+    },
+    {
+      "id": "STG_BRANCH_WALKINS",
+      "name": "STG_BRANCH_WALKINS",
+      "layer": "STAGING",
+      "status": "healthy",
+      "owner": "Contact Retail Analytics",
+      "criticality": "medium",
+      "domain": "Contact",
+      "lineage_complete": true
+    },
+    {
+      "id": "ODS_BRANCH_WALKINS",
+      "name": "ODS_BRANCH_WALKINS",
+      "layer": "ODS",
+      "status": "healthy",
+      "owner": "Contact Retail Analytics",
+      "criticality": "medium",
+      "domain": "Contact",
+      "lineage_complete": true
+    },
+    {
+      "id": "DDS_CONTACT_BRANCH_WALKINS",
+      "name": "DDS_CONTACT_BRANCH_WALKINS",
+      "layer": "DDS",
+      "status": "degraded",
+      "owner": "Contact Retail Analytics",
+      "criticality": "medium",
+      "domain": "Contact",
+      "lineage_complete": true
+    },
+    {
+      "id": "RPT_CONTACT_BRANCH_FOOTFALL",
+      "name": "RPT_CONTACT_BRANCH_FOOTFALL",
+      "layer": "REPORT",
+      "status": "healthy",
+      "owner": "Contact Branch Operations",
+      "criticality": "medium",
+      "domain": "Contact",
+      "lineage_complete": true
+    },
+
+    {
+      "id": "ODS_PARTNER_FX_RATES_RAW",
+      "name": "ODS_PARTNER_FX_RATES_RAW",
+      "layer": "ODS",
+      "status": "failed",
+      "owner": "Unassigned / External Feeds",
+      "criticality": "medium",
+      "domain": "Enterprise Core",
+      "lineage_complete": false
+    },
+
+    {
+      "id": "SQLSRV_MYLO.REFERRALS",
+      "name": "SQLSRV_MYLO.REFERRALS",
+      "layer": "SOURCE",
+      "status": "healthy",
+      "owner": "Mylo Growth Engineering",
+      "criticality": "medium",
+      "domain": "Mylo/MiniCash",
+      "lineage_complete": true
+    },
+    {
+      "id": "ODS_MYLO_REFERRALS",
+      "name": "ODS_MYLO_REFERRALS",
+      "layer": "ODS",
+      "status": "healthy",
+      "owner": "Mylo Growth Analytics",
+      "criticality": "medium",
+      "domain": "Mylo/MiniCash",
+      "lineage_complete": true
+    },
+    {
+      "id": "DDS_MYLO_REFERRAL_BONUSES",
+      "name": "DDS_MYLO_REFERRAL_BONUSES",
+      "layer": "DDS",
+      "status": "degraded",
+      "owner": "Mylo Growth Analytics",
+      "criticality": "medium",
+      "domain": "Mylo/MiniCash",
+      "lineage_complete": true
+    },
+    {
+      "id": "RPT_MYLO_GROWTH_WEEKLY",
+      "name": "RPT_MYLO_GROWTH_WEEKLY",
+      "layer": "REPORT",
+      "status": "healthy",
+      "owner": "Mylo Growth Leadership",
+      "criticality": "medium",
+      "domain": "Mylo/MiniCash",
+      "lineage_complete": true
+    },
+
+    {
+      "id": "STG_UNIVERSITY_LMS_ACTIVITY",
+      "name": "STG_UNIVERSITY_LMS_ACTIVITY",
+      "layer": "STAGING",
+      "status": "failed",
+      "owner": "University Digital Learning",
+      "criticality": "medium",
+      "domain": "University",
+      "lineage_complete": false
+    },
+
+    {
+      "id": "SQLSRV_MERCHANTS.ACTIVITY_LOG",
+      "name": "SQLSRV_MERCHANTS.ACTIVITY_LOG",
+      "layer": "SOURCE",
+      "status": "healthy",
+      "owner": "MiniCash Merchant Platform",
+      "criticality": "low",
+      "domain": "Mylo/MiniCash",
+      "lineage_complete": true
+    },
+    {
+      "id": "STG_MERCHANT_ACTIVITY",
+      "name": "STG_MERCHANT_ACTIVITY",
+      "layer": "STAGING",
+      "status": "healthy",
+      "owner": "MiniCash ML Data Team",
+      "criticality": "low",
+      "domain": "Mylo/MiniCash",
+      "lineage_complete": true
+    },
+    {
+      "id": "ODS_MERCHANT_ACTIVITY",
+      "name": "ODS_MERCHANT_ACTIVITY",
+      "layer": "ODS",
+      "status": "healthy",
+      "owner": "MiniCash ML Data Team",
+      "criticality": "low",
+      "domain": "Mylo/MiniCash",
+      "lineage_complete": true
+    },
+    {
+      "id": "DDS_MINICASH_MERCHANT_CHURN",
+      "name": "DDS_MINICASH_MERCHANT_CHURN",
+      "layer": "DDS",
+      "status": "degraded",
+      "owner": "MiniCash Applied ML Team",
+      "criticality": "low",
+      "domain": "Mylo/MiniCash",
+      "lineage_complete": true
+    },
+    {
+      "id": "RPT_MINICASH_RETENTION_OPS",
+      "name": "RPT_MINICASH_RETENTION_OPS",
+      "layer": "REPORT",
+      "status": "healthy",
+      "owner": "MiniCash Merchant Success",
+      "criticality": "low",
+      "domain": "Mylo/MiniCash",
+      "lineage_complete": true
+    }
+  ],
+  "edges": [
+    {
+      "source": "SQLSRV_MYLO.INSTALLMENT_SCHEDULES",
+      "target": "STG_MYLO_INSTALLMENT_SCHEDULES",
+      "job_name": "dag_mylo_installments_stg.load_schedules"
+    },
+    {
+      "source": "STG_MYLO_INSTALLMENT_SCHEDULES",
+      "target": "ODS_MYLO_INSTALLMENTS",
+      "job_name": "dag_mylo_installments_ods.merge_installments"
+    },
+    {
+      "source": "ODS_MYLO_INSTALLMENTS",
+      "target": "DDS_MYLO_LOAN_BOOK",
+      "job_name": "dag_mylo_dds.build_loan_book"
+    },
+    {
+      "source": "DDS_MYLO_LOAN_BOOK",
+      "target": "RPT_MYLO_PORTFOLIO_YIELD",
+      "job_name": "bi_refresh_mylo_portfolio_yield"
+    },
+
+    {
+      "source": "SQLSRV_CONTACT.DISBURSEMENTS",
+      "target": "STG_CONTACT_DISBURSEMENTS",
+      "job_name": "dag_contact_disbursements_stg.extract"
+    },
+    {
+      "source": "STG_CONTACT_DISBURSEMENTS",
+      "target": "ODS_CONTACT_DISBURSEMENTS",
+      "job_name": "dag_contact_disbursements_ods.load_daily_disbursements"
+    },
+    {
+      "source": "ODS_CONTACT_DISBURSEMENTS",
+      "target": "DDS_CONTACT_DISBURSEMENT_DAILY",
+      "job_name": "dag_contact_dds.build_disbursement_daily"
+    },
+    {
+      "source": "DDS_CONTACT_DISBURSEMENT_DAILY",
+      "target": "RPT_CONTACT_DISBURSEMENT_EXEC",
+      "job_name": "bi_refresh_contact_disbursement_exec"
+    },
+
+    {
+      "source": "MINIO_S3.CLICKSTREAM_PARQUET",
+      "target": "STG_MINICASH_CLICKSTREAM_EVENTS",
+      "job_name": "dag_minicash_clickstream.s3_broker_load_stg"
+    },
+    {
+      "source": "STG_MINICASH_CLICKSTREAM_EVENTS",
+      "target": "ODS_MINICASH_APP_EVENTS",
+      "job_name": "dag_minicash_clickstream.load_ods_events"
+    },
+    {
+      "source": "ODS_MINICASH_APP_EVENTS",
+      "target": "DDS_MINICASH_FUNNEL_KPI",
+      "job_name": "dag_minicash_dds.build_funnel_kpi"
+    },
+    {
+      "source": "DDS_MINICASH_FUNNEL_KPI",
+      "target": "RPT_MINICASH_DIGITAL_CONVERSION",
+      "job_name": "bi_refresh_minicash_digital_conversion"
+    },
+
+    {
+      "source": "ORACLE_SIS.V_STUDENT_ENROLLMENTS",
+      "target": "STG_UNI_ENROLLMENTS",
+      "job_name": "dag_university_sis_ods.sync_enrollments"
+    },
+    {
+      "source": "STG_UNI_ENROLLMENTS",
+      "target": "ODS_UNIVERSITY_STUDENT_ENROLLMENTS",
+      "job_name": "dag_university_sis_ods.sync_enrollments"
+    },
+    {
+      "source": "ODS_UNIVERSITY_STUDENT_ENROLLMENTS",
+      "target": "DDS_UNIVERSITY_TUITION_AID",
+      "job_name": "dag_university_dds.build_tuition_aid"
+    },
+    {
+      "source": "DDS_UNIVERSITY_TUITION_AID",
+      "target": "RPT_UNIVERSITY_SCHOLARSHIP_SUMMARY",
+      "job_name": "bi_refresh_university_scholarship_summary"
+    },
+
+    {
+      "source": "ORACLE_ERP.GL_JE_LINES",
+      "target": "STG_ORACLE_GL_JOURNALS",
+      "job_name": "dag_oracle_gl_stg.extract_gl_journals"
+    },
+    {
+      "source": "STG_ORACLE_GL_JOURNALS",
+      "target": "ODS_GL_JOURNALS",
+      "job_name": "dag_oracle_gl_ods.load_gl_journals"
+    },
+    {
+      "source": "ODS_GL_JOURNALS",
+      "target": "DDS_GL_TRIAL_BALANCE",
+      "job_name": "dag_group_fin_dds.build_trial_balance"
+    },
+    {
+      "source": "DDS_GL_TRIAL_BALANCE",
+      "target": "RPT_GROUP_TRIAL_BALANCE",
+      "job_name": "bi_refresh_group_trial_balance"
+    },
+
+    {
+      "source": "SQLSRV_CARDS.AUTH_SWITCH",
+      "target": "STG_CARD_AUTH_LOGS",
+      "job_name": "dag_card_auth_stg.extract_auth_switch"
+    },
+    {
+      "source": "STG_CARD_AUTH_LOGS",
+      "target": "DORIS_ODS_CARD_AUTH_LOGS",
+      "job_name": "dag_card_auth_ods.load_doris_card_auth"
+    },
+    {
+      "source": "DORIS_ODS_CARD_AUTH_LOGS",
+      "target": "DDS_CARD_FRAUD_MONITOR",
+      "job_name": "dag_card_dds.build_fraud_monitor"
+    },
+    {
+      "source": "DDS_CARD_FRAUD_MONITOR",
+      "target": "RPT_CARD_OPS_DAILY",
+      "job_name": "bi_refresh_card_ops_daily"
+    },
+
+    {
+      "source": "SQLSRV_CORE.DBO_BRANCHES",
+      "target": "STG_CORE_BRANCHES",
+      "job_name": "dag_core_ref_stg.load_branches"
+    },
+    {
+      "source": "STG_CORE_BRANCHES",
+      "target": "DDS_CONTACT_LOAN_DELINQUENCY",
+      "job_name": "dag_contact_risk_dds.build_loan_delinquency"
+    },
+    {
+      "source": "ODS_CONTACT_LOANS",
+      "target": "DDS_CONTACT_LOAN_DELINQUENCY",
+      "job_name": "dag_contact_risk_dds.build_loan_delinquency"
+    },
+    {
+      "source": "DDS_CONTACT_LOAN_DELINQUENCY",
+      "target": "RPT_CONTACT_NPL_MONITOR",
+      "job_name": "bi_refresh_contact_npl_monitor"
+    },
+
+    {
+      "source": "SQLSRV_BRANCHES.WALKIN_EVENTS",
+      "target": "STG_BRANCH_WALKINS",
+      "job_name": "dag_contact_branch_stg.extract"
+    },
+    {
+      "source": "STG_BRANCH_WALKINS",
+      "target": "ODS_BRANCH_WALKINS",
+      "job_name": "dag_contact_branch_ods.load"
+    },
+    {
+      "source": "ODS_BRANCH_WALKINS",
+      "target": "DDS_CONTACT_BRANCH_WALKINS",
+      "job_name": "dag_contact_branch_dds.build_branch_walkins"
+    },
+    {
+      "source": "DDS_CONTACT_BRANCH_WALKINS",
+      "target": "RPT_CONTACT_BRANCH_FOOTFALL",
+      "job_name": "bi_refresh_contact_branch_footfall"
+    },
+
+    {
+      "source": "SQLSRV_MYLO.REFERRALS",
+      "target": "ODS_MYLO_REFERRALS",
+      "job_name": "dag_mylo_growth_ods.load_referrals"
+    },
+    {
+      "source": "ODS_MYLO_REFERRALS",
+      "target": "DDS_MYLO_REFERRAL_BONUSES",
+      "job_name": "dag_mylo_growth_dds.build_referral_bonuses"
+    },
+    {
+      "source": "DDS_MYLO_REFERRAL_BONUSES",
+      "target": "RPT_MYLO_GROWTH_WEEKLY",
+      "job_name": "bi_refresh_mylo_growth_weekly"
+    },
+
+    {
+      "source": "SQLSRV_MERCHANTS.ACTIVITY_LOG",
+      "target": "STG_MERCHANT_ACTIVITY",
+      "job_name": "dag_minicash_ml_stg.extract_activity"
+    },
+    {
+      "source": "STG_MERCHANT_ACTIVITY",
+      "target": "ODS_MERCHANT_ACTIVITY",
+      "job_name": "dag_minicash_ml_ods.load_activity"
+    },
+    {
+      "source": "ODS_MERCHANT_ACTIVITY",
+      "target": "DDS_MINICASH_MERCHANT_CHURN",
+      "job_name": "dag_minicash_ml_dds.refresh_merchant_churn"
+    },
+    {
+      "source": "DDS_MINICASH_MERCHANT_CHURN",
+      "target": "RPT_MINICASH_RETENTION_OPS",
+      "job_name": "bi_refresh_minicash_retention_ops"
+    }
+  ]
+}
